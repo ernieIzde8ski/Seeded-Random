@@ -8,8 +8,8 @@
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
     "module": "preserve", // Prevents "Objject.defineProperty(exports, ...)" from being emitted
-    "target": "es5", // Ensures we use old-style "classes"
-    "lib": ["es6"], // while despite that, we still use shit like `Generator` somehow
+    "target": "es5", // Ensures we use old-style "classes"...
+    "lib": ["es6", "DOM"], // ...but, despite that, we still use shit like `Generator` somehow
     "types": [],
 
     "sourceMap": false,

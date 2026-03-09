@@ -131,13 +131,13 @@ class Random {
   }
 }
 
-function cachedRandom(seed: any, cache: Map<Seed, number>) {
-  let random = Random.withSeeder(seed, {});
-  let result = cache.get(random.seed);
-  if (result !== undefined) {
-    return result;
-  }
-  result = random.random();
-  cache.set(random.seed, result);
-  return result;
+/**
+ * Returns a random number between [0, 1) based on the provided `seed`, which may
+ * be any JSON-serializable object.
+ *
+ * The `xoshiro128ss` algorithm is used for pseudorandom number generation. This may be customized using the
+ * `Random` class directly.
+ */
+function quickRandom(seed: any): number {
+  return Random.withSeeder(seed, {rng: prng.xoshiro128ss}).random();
 }
